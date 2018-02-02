@@ -138,7 +138,7 @@ Finally, we need to tell VS how to launch our adapter.  We need to specify the p
 "AdapterRuntime"="node-x86-7.4.0"
 ```
 
-There are many other properties that can be specified to customize the behavior of the adapter in VS – see URL TBD for a list. 
+There are many other properties that can be specified to customize the behavior of the adapter in VS – see [[Special Properties Recognized by the Debug Adapter Host]] for a list. 
 
 ## Test the Mock Debug Adapter extension
 
