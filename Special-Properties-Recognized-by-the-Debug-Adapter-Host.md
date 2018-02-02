@@ -197,3 +197,21 @@ The following examples show how a debug adapter might map Visual Studio exceptio
 "Uncaught Exceptions"="uncaught"
 
 ```
+
+## Debug Server
+
+Specifies a TCP port on the local machine that the Debug Adapter Host should use to establish communication with the debug adapter, rather than launching the debug adapter itself and communicating via stdin / stdout.  This can be useful for debugging a debug adapter, as it allows the developer to control its lifecycle.
+
+### Examples
+
+#### launch.json
+```
+{
+    "$debugServer": 4711
+}
+```
+
+### pkgdef
+```
+Not supported.
+```
