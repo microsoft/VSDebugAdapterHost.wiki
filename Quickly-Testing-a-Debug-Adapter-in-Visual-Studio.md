@@ -96,7 +96,7 @@ Open the Command Window by clicking **View -> Other Windows -> Command Window**.
 In the command window, type:
 
 ```
-DebugAdapterHost.Launch /LaunchJson:c:\path\to\launch.json
+DebugAdapterHost.Launch /LaunchJson:"c:\path\to\launch.json"
 ```
 
 The debug adapter should begin running and stop at the breakpoint we set earlier.
