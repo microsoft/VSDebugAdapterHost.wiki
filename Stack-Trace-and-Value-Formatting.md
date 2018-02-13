@@ -2,6 +2,12 @@
 
 Visual Studio provides options that let the user configure how stack traces and values are displayed.  These settings are provided to the debug adapter via the `ValueFormat` and `StackFrameFormat` objects.  The debug adapter should use the provided settings to format the value provided to Visual Studio.
 
+## Required Implementation
+
+To support custom value formatting, a debug adapter must:
+- Return `true` for the `supportsValueFormattingOptions` field in the `Capabilities` object returned in response to the `initialize` request.
+- Use the values provided in the `ValueFormat` and `StackTraceFormat` objects to format stack traces and values as requested.
+
 ## `ValueFormat` Object
 
 A `ValueFormat` object is provided as a `format` argument to the `evaluate`, `setExpression`, `setVariable`, and `variable` requests, and contains the following fields:
@@ -10,7 +16,7 @@ A `ValueFormat` object is provided as a `format` argument to the `evaluate`, `se
 | ---- | ---- | ----------- |
 | `hex` | boolean | Indicates that values should be provided in base-16. |
 
-## `StackFrameFormat` object
+## `StackFrameFormat` Object
 
 A `StackFrameFormat` object is provided as a `format` argument to the `stackTrace` request, and contains the following fields:
 
