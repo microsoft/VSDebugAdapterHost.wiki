@@ -37,8 +37,8 @@ If no `format` argument is provided, the debug adapter should use its default fo
 
 Assume the existance of a method called `MyMethod`, with an integer parameter `parameter1` and a boolean parameter `parameter2`, defined in the module `MyModule`.  If this method called with parameters "42" and "false", the corresponding stack frame could be formatted as follows:
 
-| `hex` | `parameters` | `parameterTypes` | `parameterNames` | `parameterValues` | `line` | `module` | `StackFrame.name` value |
-| ----- | ------------ | ---------------- | ---------------- | ----------------- | ------ | -------- | ----------------------- |
+| `hex` | `parameters` | `parameterTypes` | `parameterNames` | `parameterValues` | `line` | `module` | Example `StackFrame.name` value provided by adapter |
+| ----- | ------------ | ---------------- | ---------------- | ----------------- | ------ | -------- | --------------------------------------------------- |
 | `false` | `false` | `false` | `false` | `false` | `false` | `false` | MyMethod |
 | `false` | `false` | `false` | `false` | `false` | `true` | `true` | MyModule!MyMethod Line 3 |
 | `false` | `true` | `false` | `false` | `false` | `true` | `true` | MyModule!MyMethod() Line 3 |
