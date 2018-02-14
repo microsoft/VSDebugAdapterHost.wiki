@@ -1,6 +1,8 @@
 # Walkthrough: Packaging a VS Code Debug Adapter For Use in VS
 
-This walkthrough details the steps necessary to bring a Node-based VS Code debug adapter into VS.  We’ll be using VS Code’s "mock debug" extension as a starting point, and detailing the steps necessary to package it for use in VS via the Debug Adapter Host. 
+This walkthrough details the steps necessary to bring a Node-based VS Code debug adapter into VS.  We’ll be using VS Code’s "mock debug" extension as a starting point, and detailing the steps necessary to package it for use in VS via the Debug Adapter Host.
+
+Note that if your extension also contains a language service, it can also be packaged for use in VS - see [Adding a Language Server Protocol extension](https://docs.microsoft.com/en-us/visualstudio/extensibility/adding-an-lsp-extension).
 
 ## Prerequisites
 
@@ -22,14 +24,16 @@ Open and build the solution "VSDebugAdapterHost\src\VSDebugAdapterHostSamples.sl
 
 ## Set up the "Mock Debug" repo
 
-This repository contains a Node-based sample debugger extension provided by the VS Code team. 
+This repository contains a Node-based sample debugger extension provided by the VS Code team.
+
+**NOTE**: Due to a bug ([issue #2](//github.com/Microsoft/VSDebugAdapterHost/issues/2)) in the Debug Adapter Host, we'll be using a custom patched version of the Mock Debug adapter.  Once this issue is fixed in a future release of VS, we'll be able to use the Mock Debug adapter directly from VS Code.
 
 ### Clone and build the repo 
 
 First, we need to clone the repository and build the extension. 
 
 ```
-git clone https://github.com/Microsoft/vscode-mock-debug.git
+git clone https://github.com/andrewcrawley/vscode-mock-debug.git
 cd vscode-mock-debug
 npm install
 npm run-script compile
