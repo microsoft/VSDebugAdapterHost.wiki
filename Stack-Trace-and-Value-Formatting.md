@@ -15,6 +15,7 @@ A `ValueFormat` object is provided as a `format` argument to the `evaluate`, `se
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `hex` | boolean | Indicates that values should be provided in base-16. |
+| `rawValue` | boolean | Indicates that string values should not have any formatting applied.  For instance, newlines should not be replaced with a string like "\n". |
 
 ## `StackFrameFormat` Object
 
