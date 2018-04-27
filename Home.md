@@ -18,3 +18,7 @@ If you already have a debug adapter that works in VS Code and you want to bring 
     - [[Editable 'Watch' Window Values]]
     - [[Value Presentation Hints]]
     - [[Stack Trace and Value Formatting]]
+
+## Troubleshooting
+
+If you run into problems along the way, be sure to look at the [[Logging]] page for information on troubleshooting.
