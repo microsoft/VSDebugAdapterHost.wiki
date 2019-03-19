@@ -10,6 +10,7 @@ Although the Visual Studio Debug Adapter Host is intended to be broadly compatib
 - Any protocol messages received after the response to the `disconnect` request will be discarded and produce a warning in the log.
 - Visual Studio requires all threads to enter and leave break mode at the same time.  Stepping, stopping, or continuing a single thread is not supported.
 - Visual Studio issues a `variables` request after any variable is modified or expression is evaluated while in break mode under the assumption that any evaluation could have side effects.  Debug adapters should be sure that the response to the `variables` request always reflects the current state of the program.
+- Visual Studio uses 32-bit signed integers to represent `number` or `integer` fields defined in the protocol.  If a protocol message is received that contains a value for a `number` or `integer` field that is too large to fit into a 32-bit signed integer, an error will be displayed and the debugging session will be terminated.  We recommend that adapters not directly use ID or handle values received from the underlying operating system to avoid this issue.  Instead, adapters should maintain a mapping between a small, opaque value used in protocol messages and the underlying OS object.
 
 ## `Breakpoint` Object
 
