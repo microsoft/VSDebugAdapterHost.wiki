@@ -4,7 +4,7 @@ The Visual Studio Debug Adapter Host accepts additional parameters that control 
 
 ## Adapter Path
 
-Specifies the path to the debug adapter executable.
+Specifies the path to the debug adapter executable. 
 
 ### Examples
 
@@ -19,6 +19,8 @@ Specifies the path to the debug adapter executable.
 ```
 "Adapter"="c:\path\to\adapter.exe"
 ```
+
+*Note:* When running on a 64bit version of Windows, for any executables that are in `%windir%\system32` folder (e.g. `c:\Windows\System32\bash.exe`) you will need to specify the native location of the application in `%windir%\sysnative` (`c:\Windows\SysNative\bash.exe`) otherwise the VS Debug Adapter Host won't be able to find the exe. 
 
 ## Adapter Arguments
 
